@@ -7,17 +7,7 @@ import {
   PhotoCategory,
   YatraPhoto,
 } from "@/data/yatraData";
-import {
-  Camera,
-  ChevronLeft,
-  ChevronRight,
-  Expand,
-  Mountain,
-  Music,
-  Sparkles,
-  Users,
-  X,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 export default function AhobilamMemoriesSection() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | PhotoCategory>(
@@ -34,7 +24,7 @@ export default function AhobilamMemoriesSection() {
   const visiblePhotos =
     showAll || selectedCategory !== "All"
       ? filteredPhotos
-      : filteredPhotos.slice(0, 12);
+      : filteredPhotos.slice(0, 15);
 
   const openLightbox = (photo: YatraPhoto) => {
     const idx = filteredPhotos.findIndex((p) => p.id === photo.id);
@@ -68,77 +58,66 @@ export default function AhobilamMemoriesSection() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [lightboxIndex, closeLightbox, prevPhoto, nextPhoto]);
 
-  const highlights = [
-    {
-      icon: Sparkles,
-      title: "9 Sacred Narasimha Shrines",
-      desc: "From Lower Ahobilam to Jwala & Ugra Stambha",
-    },
-    {
-      icon: Mountain,
-      title: "Nallamala Forest Treks",
-      desc: "Rocky trails, streams & mountain jeep rides",
-    },
-    {
-      icon: Music,
-      title: "Non-Stop Harinama Kirtan",
-      desc: "Mridanga & harmonium resonating in the hills",
-    },
-    {
-      icon: Users,
-      title: "Global Devotee Family",
-      desc: "Elders, families & children united in devotion",
-    },
-  ];
-
   const activePhoto =
     lightboxIndex !== null ? filteredPhotos[lightboxIndex] : null;
 
   return (
-    <section id="ahobilam-memories" className="py-16 lg:py-24 bg-[#FCF8F2]">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
-        {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#7B1113] bg-amber-100 px-3.5 py-1.5 rounded-full border border-amber-300/60">
-            <Camera className="w-3.5 h-3.5" />
-            Ahobilam Yatra 2026 • Photo Chronicles
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#3B0809]">
-            Sacred Memories from Ahobilam Dham
+    <section id="ahobilam-memories" className="py-16 lg:py-24 bg-[#FCF9F3]">
+      <div className="max-w-6xl mx-auto px-4 lg:px-8">
+        {/* Editorial Heading */}
+        <div className="max-w-3xl space-y-4 mb-10">
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7B1113]">
+            Ahobilam Yatra 2026 • Photo Journal
+          </div>
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#2E1310] leading-tight">
+            Days Spent Walking the Nallamala Hills
           </h2>
           <p className="text-stone-600 text-base sm:text-lg leading-relaxed">
-            In 2026, devotees joined Mayapur Institute on an unforgettable
-            pilgrimage into the Nallamala hills of Andhra Pradesh—seeking the
-            mercy of Sri Sri Prahlada Varada & the nine forms of Lord
-            Narasimhadeva through kirtan, katha, and parikrama.
+            Nine shrines of Lord Narasimhadeva tucked between ancient stone
+            courtyards, mountain streams, and rocky trails—shared together in
+            simple sanga, katha, and kirtan. Click any photograph to read its
+            story.
           </p>
         </div>
 
-        {/* 4 Highlight Pills */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-          {highlights.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="bg-white rounded-2xl p-5 border border-amber-200/70 shadow-sm flex items-start gap-3.5"
-              >
-                <div className="w-10 h-10 rounded-xl bg-amber-100 text-[#7B1113] flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-stone-900 text-sm">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-stone-600 mt-1">{item.desc}</p>
-                </div>
-              </div>
-            );
-          })}
+        {/* Clean Editorial Highlights Strip (no boxy SaaS cards) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-6 border-y border-stone-300/70 mb-10">
+          <div>
+            <div className="font-serif text-2xl font-bold text-[#7B1113]">
+              01 · Navanarasimha
+            </div>
+            <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              Darshan across Upper &amp; Lower Ahobilam temples
+            </p>
+          </div>
+          <div>
+            <div className="font-serif text-2xl font-bold text-[#7B1113]">
+              02 · Forest Trek
+            </div>
+            <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              Climbing boulder trails and cliffside steps together
+            </p>
+          </div>
+          <div>
+            <div className="font-serif text-2xl font-bold text-[#7B1113]">
+              03 · Harinama
+            </div>
+            <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              Mridanga &amp; harmonium kirtan along the canyon
+            </p>
+          </div>
+          <div>
+            <div className="font-serif text-2xl font-bold text-[#7B1113]">
+              04 · One Family
+            </div>
+            <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              Children, elders &amp; devotees from around the world
+            </p>
+          </div>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+        {/* Minimal Category Tabs */}
+        <div className="flex flex-wrap items-center gap-2 mb-8">
           {PHOTO_CATEGORIES.map((category) => {
             const count =
               category === "All"
@@ -152,56 +131,49 @@ export default function AhobilamMemoriesSection() {
                   setSelectedCategory(category);
                   setLightboxIndex(null);
                 }}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition border ${
+                className={`px-4 py-1.5 rounded-full text-sm transition border ${
                   active
-                    ? "bg-[#7B1113] text-white border-[#7B1113] shadow-sm"
-                    : "bg-white text-stone-700 border-amber-200 hover:border-amber-400 hover:bg-amber-50"
+                    ? "bg-[#2E1310] text-amber-50 border-[#2E1310] font-medium"
+                    : "bg-transparent text-stone-700 border-stone-300 hover:border-stone-500"
                 }`}
               >
                 {category}{" "}
                 <span
                   className={`ml-1 text-xs ${
-                    active ? "text-amber-200" : "text-stone-400"
+                    active ? "text-amber-200/90" : "text-stone-400"
                   }`}
                 >
-                  ({count})
+                  {count}
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* Photo Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {/* Natural Editorial Masonry Photo Wall */}
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
           {visiblePhotos.map((photo, idx) => (
             <button
               key={photo.id}
               type="button"
               onClick={() => openLightbox(photo)}
-              className="group relative text-left bg-white rounded-2xl overflow-hidden border border-amber-200/70 shadow-sm hover:shadow-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#7B1113]"
+              className="group relative block w-full break-inside-avoid overflow-hidden rounded-lg bg-stone-200 shadow-sm hover:shadow-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#7B1113]"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-stone-200">
-                <img
-                  src={photo.src}
-                  alt={photo.title}
-                  loading={idx < 8 ? "eager" : "lazy"}
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
-                  <span className="text-[11px] font-medium bg-amber-500/90 text-[#2A0708] px-2.5 py-0.5 rounded-full">
-                    {photo.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs text-white font-medium bg-black/50 px-2.5 py-1 rounded-full">
-                    <Expand className="w-3.5 h-3.5" />
-                    View
-                  </span>
-                </div>
-              </div>
-              <div className="p-3.5">
-                <h3 className="font-semibold text-sm text-stone-900 line-clamp-1 group-hover:text-[#7B1113] transition">
+              <img
+                src={photo.src}
+                alt={photo.title}
+                loading={idx < 9 ? "eager" : "lazy"}
+                className="w-full h-auto block object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              {/* Soft Hover Caption Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left">
+                <span className="text-[10px] uppercase tracking-widest text-amber-300 font-semibold">
+                  {photo.category}
+                </span>
+                <h3 className="font-serif text-lg font-semibold text-white leading-snug mt-0.5">
                   {photo.title}
                 </h3>
-                <p className="text-xs text-stone-600 mt-1 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-stone-200/90 mt-1 line-clamp-2">
                   {photo.caption}
                 </p>
               </div>
@@ -210,18 +182,17 @@ export default function AhobilamMemoriesSection() {
         </div>
 
         {/* Expand / Collapse All 39 Photos */}
-        {selectedCategory === "All" && AHOBILAM_PHOTOS.length > 12 && (
+        {selectedCategory === "All" && AHOBILAM_PHOTOS.length > 15 && (
           <div className="text-center mt-10">
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-2 bg-white hover:bg-amber-50 text-[#7B1113] font-semibold px-7 py-3 rounded-full border-2 border-[#7B1113]/30 hover:border-[#7B1113] shadow-sm transition"
+              className="inline-flex items-center gap-2 bg-white hover:bg-stone-100 text-[#2E1310] font-semibold px-7 py-3 rounded-full border border-stone-300 hover:border-stone-500 shadow-sm transition text-sm"
             >
-              <Camera className="w-4 h-4" />
               <span>
                 {showAll
-                  ? "Show Curated Highlights (12)"
-                  : `View All ${AHOBILAM_PHOTOS.length} Ahobilam 2026 Photos`}
+                  ? "Show First 15 Photographs"
+                  : `View All ${AHOBILAM_PHOTOS.length} Ahobilam Photographs`}
               </span>
             </button>
           </div>
@@ -231,21 +202,20 @@ export default function AhobilamMemoriesSection() {
       {/* Lightbox Modal */}
       {activePhoto && lightboxIndex !== null && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={closeLightbox}
         >
           <div
-            className="relative max-w-5xl w-full bg-[#1B1111] rounded-2xl overflow-hidden border border-amber-500/20 shadow-2xl"
+            className="relative max-w-5xl w-full bg-[#191211] rounded-xl overflow-hidden border border-stone-700 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Top Bar */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 text-amber-100">
-              <div className="flex items-center gap-2.5">
-                <span className="text-xs font-semibold bg-amber-500/20 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-400/30">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 text-stone-200">
+              <div className="flex items-center gap-3 text-xs">
+                <span className="uppercase tracking-wider text-amber-300 font-semibold">
                   {activePhoto.category}
                 </span>
-                <span className="text-xs text-stone-400">
-                  {lightboxIndex + 1} / {filteredPhotos.length}
+                <span className="text-stone-400">
+                  Photo {lightboxIndex + 1} of {filteredPhotos.length}
                 </span>
               </div>
               <button
@@ -258,12 +228,11 @@ export default function AhobilamMemoriesSection() {
               </button>
             </div>
 
-            {/* Image Container */}
-            <div className="relative bg-black flex items-center justify-center max-h-[70vh]">
+            <div className="relative bg-black flex items-center justify-center max-h-[72vh]">
               <img
                 src={activePhoto.src}
                 alt={activePhoto.title}
-                className="max-h-[70vh] w-auto object-contain"
+                className="max-h-[72vh] w-auto object-contain"
               />
               <button
                 type="button"
@@ -283,9 +252,8 @@ export default function AhobilamMemoriesSection() {
               </button>
             </div>
 
-            {/* Caption */}
-            <div className="p-5 bg-[#221414]">
-              <h3 className="font-serif text-lg font-bold text-amber-200">
+            <div className="p-5 bg-[#201615]">
+              <h3 className="font-serif text-xl font-bold text-amber-100">
                 {activePhoto.title}
               </h3>
               <p className="text-sm text-stone-300 mt-1">

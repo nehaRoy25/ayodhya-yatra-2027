@@ -4,21 +4,21 @@ import { Mail, Phone, MapPin, ShieldCheck } from "lucide-react";
 
 export default function YatraFooter() {
   return (
-    <footer className="bg-[#230708] text-amber-100/80 border-t border-amber-900/50">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 py-12 grid md:grid-cols-3 gap-8">
+    <footer className="bg-[#230F0E] text-stone-300 border-t border-stone-800">
+      <div className="max-w-6xl mx-auto px-4 lg:px-8 py-12 grid md:grid-cols-3 gap-8">
         <div className="space-y-3">
-          <h3 className="font-serif text-xl font-bold text-amber-200">
+          <h3 className="font-serif text-2xl font-bold text-amber-100">
             Mayapur Institute Yatras
           </h3>
-          <p className="text-xs sm:text-sm leading-relaxed text-amber-100/75">
-            Sacred pilgrimages guided in the spirit of Gaudiya Vaishnava
-            devotion, scriptural katha, and heartfelt sankirtan. From Ahobilam
-            Dham 2026 to Sri Ayodhya Dham 2027.
+          <p className="text-xs sm:text-sm leading-relaxed text-stone-400">
+            Pilgrimages guided in the spirit of Gaudiya Vaishnava devotion,
+            scriptural katha, and heartfelt sankirtan. From Ahobilam Dham 2026
+            to Sri Ayodhya Dham 2027.
           </p>
         </div>
 
         <div className="space-y-2.5 text-xs sm:text-sm">
-          <h4 className="font-semibold text-amber-200 uppercase tracking-wider text-xs">
+          <h4 className="font-semibold text-amber-200/90 uppercase tracking-wider text-xs">
             Yatra Inquiries
           </h4>
           <a
@@ -42,8 +42,8 @@ export default function YatraFooter() {
         </div>
 
         <div className="space-y-3 text-xs sm:text-sm">
-          <h4 className="font-semibold text-amber-200 uppercase tracking-wider text-xs">
-            Quick Links
+          <h4 className="font-semibold text-amber-200/90 uppercase tracking-wider text-xs">
+            Navigation
           </h4>
           <ul className="space-y-2">
             <li>
@@ -53,29 +53,29 @@ export default function YatraFooter() {
             </li>
             <li>
               <a href="#yatra-videos" className="hover:text-white transition">
-                Videos & Devotee Reflections
+                Films &amp; Pilgrim Reflections
               </a>
             </li>
             <li>
               <a href="#register-interest" className="hover:text-white transition">
-                Ayodhya 2027 Free Interest Form
+                Ayodhya 2027 Free Registration
               </a>
             </li>
             <li>
               <Link
                 href="/ayodhya-yatra-2027/admin"
-                className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 transition"
+                className="inline-flex items-center gap-1.5 text-amber-300/90 hover:text-amber-200 transition"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Coordinator Registration Dashboard</span>
+                <span>Coordinator Registration Portal</span>
               </Link>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-amber-900/40 py-4 px-4 text-center text-xs text-amber-200/60">
-        Hare Krishna • Mayapur Institute • Ahobilam 2026 &amp; Ayodhya Yatra 2027
+      <div className="border-t border-stone-800/80 py-4 px-4 text-center text-xs text-stone-500">
+        Hare Krishna · Mayapur Institute · Ahobilam 2026 &amp; Ayodhya Yatra 2027
       </div>
     </footer>
   );

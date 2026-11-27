@@ -44,3 +44,12 @@ body {
 .animate-pulse-glow {
   animation: warm-pulse 2.5s infinite;
 }
+
+/* Editorial typography & tactile warmth for Ayodhya Yatra 2027 */
+.yatra-editorial {
+  font-family: var(--font-yatra-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.yatra-editorial .font-serif {
+  font-family: var(--font-yatra-serif), Georgia, "Times New Roman", serif;
+}

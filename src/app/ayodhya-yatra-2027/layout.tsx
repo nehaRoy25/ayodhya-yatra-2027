@@ -1,4 +1,20 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+
+const editorialSerif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-yatra-serif",
+  display: "swap",
+});
+
+const editorialSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-yatra-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title:
@@ -12,5 +28,11 @@ export default function AyodhyaYatraLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <div
+      className={`${editorialSerif.variable} ${editorialSans.variable} yatra-editorial`}
+    >
+      {children}
+    </div>
+  );
 }

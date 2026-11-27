@@ -3,13 +3,11 @@
 import React, { useState } from "react";
 import {
   CheckCircle2,
-  HeartHandshake,
   Loader2,
   Mail,
-  MapPin,
   MessageCircle,
+  Phone,
   Send,
-  Users,
 } from "lucide-react";
 
 interface FormState {
@@ -73,50 +71,101 @@ export default function InterestRegistrationForm() {
   };
 
   return (
-    <section id="register-interest" className="py-16 lg:py-24 bg-[#FCF8F2]">
-      <div className="max-w-4xl mx-auto px-4 lg:px-8">
-        <div className="bg-white rounded-3xl shadow-xl border border-amber-200/80 overflow-hidden">
-          {/* Card Header */}
-          <div className="bg-gradient-to-r from-[#7B1113] to-[#96191C] text-white px-6 sm:px-10 py-8">
-            <div className="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-300/40 text-amber-200 px-3 py-1 rounded-full text-xs font-semibold mb-3">
-              <HeartHandshake className="w-3.5 h-3.5" />
-              <span>100% Free • Non-Binding Interest Registration</span>
+    <section id="register-interest" className="py-16 lg:py-24 bg-[#FAF6EE]">
+      <div className="max-w-6xl mx-auto px-4 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Personal Note from Organizers */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7B1113]">
+              Free Interest Registration
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-amber-50">
-              Register Your Interest for Ayodhya Yatra 2027
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2E1310] leading-tight">
+              Let Us Know You&rsquo;d Like to Join Ayodhya 2027
             </h2>
-            <p className="text-sm sm:text-base text-amber-100/90 mt-2 max-w-2xl">
-              Planned for <strong>Damodara Month 2027</strong>. Leave your
-              contact details below so we can reach out on WhatsApp and email as
-              soon as the official dates and itinerary are announced.
+            <p className="text-stone-700 text-sm sm:text-base leading-relaxed">
+              This form is <strong>100% free</strong> and simply helps us
+              understand how many devotees and families are interested in
+              travelling to Sri Ayodhya Dham during{" "}
+              <strong>Damodara Month 2027</strong>.
             </p>
+
+            <div className="space-y-4 pt-2 border-t border-stone-300/70">
+              <h3 className="font-serif text-lg font-bold text-[#2E1310]">
+                What happens after you submit?
+              </h3>
+              <ol className="space-y-3 text-sm text-stone-700">
+                <li className="flex gap-3">
+                  <span className="font-serif font-bold text-[#7B1113]">1.</span>
+                  <span>
+                    Your details are saved with our Mayapur Institute yatra
+                    coordinators (no payment or deposit is taken now).
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="font-serif font-bold text-[#7B1113]">2.</span>
+                  <span>
+                    We use the estimated group count to arrange dharmashalas,
+                    prasadam, and local travel cleanly.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="font-serif font-bold text-[#7B1113]">3.</span>
+                  <span>
+                    Once dates and the full itinerary are finalized, we message
+                    you personally on WhatsApp and email.
+                  </span>
+                </li>
+              </ol>
+            </div>
+
+            <div className="pt-4 border-t border-stone-300/70 space-y-2 text-xs sm:text-sm text-stone-600">
+              <div className="font-semibold text-stone-800">
+                Questions before submitting?
+              </div>
+              <div className="flex flex-wrap gap-x-5 gap-y-1.5">
+                <a
+                  href="tel:+919474665658"
+                  className="inline-flex items-center gap-1.5 hover:text-[#7B1113]"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#7B1113]" />
+                  <span>+91 94746 65658</span>
+                </a>
+                <a
+                  href="mailto:info@mayapurinstitute.org"
+                  className="inline-flex items-center gap-1.5 hover:text-[#7B1113]"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#7B1113]" />
+                  <span>info@mayapurinstitute.org</span>
+                </a>
+              </div>
+            </div>
           </div>
 
-          {/* Body */}
-          <div className="p-6 sm:p-10">
+          {/* Right Form Paper */}
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-stone-300/80 shadow-md p-6 sm:p-9">
             {submittedRecord ? (
               <div className="text-center py-8 space-y-5">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-9 h-9" />
+                <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="font-serif text-2xl font-bold text-[#3B0809]">
-                    Hare Krishna, {submittedRecord.fullName}!
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#2E1310]">
+                    Hare Krishna, {submittedRecord.fullName}
                   </h3>
-                  <p className="text-stone-600 max-w-md mx-auto text-sm sm:text-base">
-                    Your free interest registration for{" "}
+                  <p className="text-stone-600 max-w-md mx-auto text-sm sm:text-base leading-relaxed">
+                    Thank you for sharing your interest for{" "}
                     <strong>
                       {submittedRecord.devoteeCount}{" "}
                       {submittedRecord.devoteeCount === 1
                         ? "devotee"
                         : "devotees"}
                     </strong>{" "}
-                    in the <strong>Ayodhya Yatra 2027 (Damodara Month)</strong>{" "}
-                    has been recorded.
+                    in our upcoming{" "}
+                    <strong>Ayodhya Yatra (Damodara Month 2027)</strong>.
                   </p>
                 </div>
 
-                <div className="inline-block bg-amber-50 border border-amber-200 rounded-xl px-5 py-3 text-sm">
+                <div className="inline-block bg-[#FAF6EE] border border-stone-300 rounded-xl px-5 py-3 text-sm">
                   <span className="text-stone-500">Reference ID: </span>
                   <strong className="text-[#7B1113] font-mono">
                     {submittedRecord.id}
@@ -124,42 +173,41 @@ export default function InterestRegistrationForm() {
                 </div>
 
                 <p className="text-xs text-stone-500 max-w-md mx-auto">
-                  No payment is required at this stage. Our yatra coordinators
-                  will contact you once dates, itinerary, and accommodation
-                  options are finalized.
+                  Our coordinators will reach out on WhatsApp and email as soon
+                  as dates and arrangements are finalized.
                 </p>
 
-                <div className="pt-3 flex flex-wrap justify-center gap-3">
+                <div className="pt-2 flex flex-wrap justify-center gap-3">
                   <button
                     type="button"
                     onClick={() => setSubmittedRecord(null)}
                     className="px-5 py-2.5 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-50 text-sm font-medium transition"
                   >
-                    Submit Another Registration
+                    Register Another Family Member
                   </button>
                   <a
                     href="#ahobilam-memories"
-                    className="px-5 py-2.5 rounded-full bg-[#7B1113] text-white hover:bg-[#5E0B0D] text-sm font-medium transition"
+                    className="px-5 py-2.5 rounded-full bg-[#6D1416] text-white hover:bg-[#520D0F] text-sm font-medium transition"
                   >
                     Back to Ahobilam Photos
                   </a>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 {error && (
                   <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-sm">
                     {error}
                   </div>
                 )}
 
-                <div className="grid sm:grid-cols-2 gap-5">
+                <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label
                       htmlFor="fullName"
-                      className="block text-sm font-semibold text-stone-800 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
                     >
-                      Full Name (or Initiated Name) *
+                      Full Name *
                     </label>
                     <input
                       id="fullName"
@@ -169,20 +217,20 @@ export default function InterestRegistrationForm() {
                       onChange={(e) =>
                         setForm({ ...form, fullName: e.target.value })
                       }
-                      placeholder="e.g., Radhika Devi Dasi / Arjun Sharma"
-                      className="w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200 outline-none transition"
+                      placeholder="Radhika Devi Dasi / Arjun Sharma"
+                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="whatsapp"
-                      className="block text-sm font-semibold text-stone-800 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
                     >
-                      WhatsApp Number (with Country Code) *
+                      WhatsApp Number *
                     </label>
                     <div className="relative">
-                      <MessageCircle className="w-4 h-4 text-emerald-600 absolute left-3.5 top-3" />
+                      <MessageCircle className="w-4 h-4 text-emerald-700 absolute left-3 top-3" />
                       <input
                         id="whatsapp"
                         type="tel"
@@ -191,8 +239,8 @@ export default function InterestRegistrationForm() {
                         onChange={(e) =>
                           setForm({ ...form, whatsapp: e.target.value })
                         }
-                        placeholder="e.g., +91 98765 43210"
-                        className="w-full rounded-xl border border-stone-300 pl-10 pr-4 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200 outline-none transition"
+                        placeholder="+91 98765 43210"
+                        className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] pl-9 pr-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
                       />
                     </div>
                   </div>
@@ -200,57 +248,51 @@ export default function InterestRegistrationForm() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-semibold text-stone-800 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
                     >
                       Email Address *
                     </label>
-                    <div className="relative">
-                      <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-3" />
-                      <input
-                        id="email"
-                        type="email"
-                        required
-                        value={form.email}
-                        onChange={(e) =>
-                          setForm({ ...form, email: e.target.value })
-                        }
-                        placeholder="you@example.com"
-                        className="w-full rounded-xl border border-stone-300 pl-10 pr-4 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200 outline-none transition"
-                      />
-                    </div>
+                    <input
+                      id="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) =>
+                        setForm({ ...form, email: e.target.value })
+                      }
+                      placeholder="you@example.com"
+                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
+                    />
                   </div>
 
                   <div>
                     <label
                       htmlFor="cityCountry"
-                      className="block text-sm font-semibold text-stone-800 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
                     >
-                      City & Country *
+                      City &amp; Country *
                     </label>
-                    <div className="relative">
-                      <MapPin className="w-4 h-4 text-stone-400 absolute left-3.5 top-3" />
-                      <input
-                        id="cityCountry"
-                        type="text"
-                        required
-                        value={form.cityCountry}
-                        onChange={(e) =>
-                          setForm({ ...form, cityCountry: e.target.value })
-                        }
-                        placeholder="e.g., Kolkata, India / London, UK"
-                        className="w-full rounded-xl border border-stone-300 pl-10 pr-4 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200 outline-none transition"
-                      />
-                    </div>
+                    <input
+                      id="cityCountry"
+                      type="text"
+                      required
+                      value={form.cityCountry}
+                      onChange={(e) =>
+                        setForm({ ...form, cityCountry: e.target.value })
+                      }
+                      placeholder="Kolkata, India / London, UK"
+                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
+                    />
                   </div>
 
                   <div>
                     <label
                       htmlFor="iskconCenter"
-                      className="block text-sm font-semibold text-stone-800 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
                     >
-                      ISKCON Temple / Sangha Association{" "}
-                      <span className="text-stone-400 font-normal">
-                        (Optional)
+                      Temple / Sangha{" "}
+                      <span className="text-stone-400 font-normal lowercase">
+                        (optional)
                       </span>
                     </label>
                     <input
@@ -260,44 +302,41 @@ export default function InterestRegistrationForm() {
                       onChange={(e) =>
                         setForm({ ...form, iskconCenter: e.target.value })
                       }
-                      placeholder="e.g., ISKCON Mayapur / Chowpatty"
-                      className="w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200 outline-none transition"
+                      placeholder="ISKCON Mayapur / Chowpatty"
+                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="devoteeCount"
-                      className="block text-sm font-semibold text-stone-800 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
                     >
-                      Approximate Number of Devotees Joining *
+                      People Joining (Approx.) *
                     </label>
-                    <div className="relative">
-                      <Users className="w-4 h-4 text-stone-400 absolute left-3.5 top-3" />
-                      <input
-                        id="devoteeCount"
-                        type="number"
-                        min={1}
-                        max={25}
-                        required
-                        value={form.devoteeCount}
-                        onChange={(e) =>
-                          setForm({
-                            ...form,
-                            devoteeCount: Number(e.target.value) || 1,
-                          })
-                        }
-                        className="w-full rounded-xl border border-stone-300 pl-10 pr-4 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200 outline-none transition"
-                      />
-                    </div>
+                    <input
+                      id="devoteeCount"
+                      type="number"
+                      min={1}
+                      max={25}
+                      required
+                      value={form.devoteeCount}
+                      onChange={(e) =>
+                        setForm({
+                          ...form,
+                          devoteeCount: Number(e.target.value) || 1,
+                        })
+                      }
+                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
+                    />
                   </div>
 
                   <div>
                     <label
                       htmlFor="preferredTier"
-                      className="block text-sm font-semibold text-stone-800 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
                     >
-                      Tentative Accommodation Preference
+                      Stay Preference
                     </label>
                     <select
                       id="preferredTier"
@@ -305,7 +344,7 @@ export default function InterestRegistrationForm() {
                       onChange={(e) =>
                         setForm({ ...form, preferredTier: e.target.value })
                       }
-                      className="w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 bg-white focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200 outline-none transition"
+                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
                     >
                       <option value="Flexible / Undecided">
                         Flexible / Undecided
@@ -328,9 +367,9 @@ export default function InterestRegistrationForm() {
                   <div>
                     <label
                       htmlFor="heardFrom"
-                      className="block text-sm font-semibold text-stone-800 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
                     >
-                      How Did You Hear About This Yatra?
+                      How You Found Us
                     </label>
                     <select
                       id="heardFrom"
@@ -338,7 +377,7 @@ export default function InterestRegistrationForm() {
                       onChange={(e) =>
                         setForm({ ...form, heardFrom: e.target.value })
                       }
-                      className="w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 bg-white focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200 outline-none transition"
+                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
                     >
                       <option value="ISKCON News Article">
                         ISKCON News (Ahobilam Yatra Article)
@@ -360,10 +399,12 @@ export default function InterestRegistrationForm() {
                 <div>
                   <label
                     htmlFor="notes"
-                    className="block text-sm font-semibold text-stone-800 mb-1.5"
+                    className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
                   >
-                    Questions, Accessibility Needs, or Family Details{" "}
-                    <span className="text-stone-400 font-normal">(Optional)</span>
+                    Notes or Questions{" "}
+                    <span className="text-stone-400 font-normal lowercase">
+                      (optional)
+                    </span>
                   </label>
                   <textarea
                     id="notes"
@@ -372,20 +413,19 @@ export default function InterestRegistrationForm() {
                     onChange={(e) =>
                       setForm({ ...form, notes: e.target.value })
                     }
-                    placeholder="e.g., Traveling with elderly parents, preferred language, or any questions..."
-                    className="w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200 outline-none transition"
+                    placeholder="Traveling with elders or children, language preferences, or questions..."
+                    className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
                   />
                 </div>
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <p className="text-xs text-stone-500">
-                    Your details are used solely by the Mayapur Institute Yatra
-                    team to share Ayodhya 2027 updates.
-                  </p>
+                  <span className="text-xs text-stone-500">
+                    Free &amp; non-binding · Used only for Ayodhya 2027 updates
+                  </span>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#7B1113] to-[#96191C] hover:brightness-110 disabled:opacity-60 text-white font-bold px-8 py-3.5 rounded-full shadow-lg transition text-sm sm:text-base shrink-0"
+                    className="inline-flex items-center justify-center gap-2 bg-[#6D1416] hover:bg-[#520D0F] disabled:opacity-60 text-white font-semibold px-7 py-3 rounded-full shadow-sm transition text-sm shrink-0"
                   >
                     {submitting ? (
                       <>
