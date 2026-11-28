@@ -63,11 +63,11 @@ export default function YatraFooter() {
             </li>
             <li>
               <Link
-                href="/ayodhya-yatra-2027/admin"
+                href="/ayodhya-yatra-2027/admin/login"
                 className="inline-flex items-center gap-1.5 text-amber-300/90 hover:text-amber-200 transition"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Coordinator Registration Portal</span>
+                <span>Admin Login &amp; Dashboard</span>
               </Link>
             </li>
           </ul>

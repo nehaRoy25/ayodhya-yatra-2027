@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAdminRequestAuthorized } from "@/lib/adminAuth";
 import {
   addRegistration,
   deleteRegistration,
-  getAdminPasscode,
+  getStorageMode,
   readRegistrations,
   registrationsToCsv,
   RegistrationStatus,
@@ -16,54 +17,54 @@ const VALID_STATUSES: RegistrationStatus[] = [
   "Waitlist",
 ];
 
-function isAuthorized(req: NextRequest): boolean {
-  const expected = getAdminPasscode();
-  const headerPass =
-    req.headers.get("x-admin-passcode")?.trim() ||
-    req.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim();
-  const queryPass = req.nextUrl.searchParams.get("passcode")?.trim();
-  return headerPass === expected || queryPass === expected;
-}
-
 export async function GET(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  if (!isAdminRequestAuthorized(req)) {
     return NextResponse.json(
-      { error: "Unauthorized. Invalid coordinator passcode." },
+      { error: "Unauthorized. Please log in at /ayodhya-yatra-2027/admin/login." },
       { status: 401 }
     );
   }
 
-  const registrations = await readRegistrations();
+  try {
+    const registrations = await readRegistrations();
 
-  if (req.nextUrl.searchParams.get("format") === "csv") {
-    const csv = registrationsToCsv(registrations);
-    return new NextResponse(csv, {
-      status: 200,
-      headers: {
-        "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition":
-          'attachment; filename="ayodhya-yatra-2027-registrations.csv"',
+    if (req.nextUrl.searchParams.get("format") === "csv") {
+      const csv = registrationsToCsv(registrations);
+      return new NextResponse(csv, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/csv; charset=utf-8",
+          "Content-Disposition":
+            'attachment; filename="ayodhya-yatra-2027-registrations.csv"',
+        },
+      });
+    }
+
+    const totalDevotees = registrations.reduce(
+      (sum, item) => sum + (item.devoteeCount || 1),
+      0
+    );
+    const byStatus = registrations.reduce<Record<string, number>>((acc, item) => {
+      acc[item.status] = (acc[item.status] || 0) + 1;
+      return acc;
+    }, {});
+
+    return NextResponse.json({
+      registrations,
+      storageMode: getStorageMode(),
+      stats: {
+        totalSubmissions: registrations.length,
+        totalDevotees,
+        byStatus,
       },
     });
+  } catch (error) {
+    console.error("Failed to fetch registrations:", error);
+    return NextResponse.json(
+      { error: "Unable to load registrations from database." },
+      { status: 500 }
+    );
   }
-
-  const totalDevotees = registrations.reduce(
-    (sum, item) => sum + (item.devoteeCount || 1),
-    0
-  );
-  const byStatus = registrations.reduce<Record<string, number>>((acc, item) => {
-    acc[item.status] = (acc[item.status] || 0) + 1;
-    return acc;
-  }, {});
-
-  return NextResponse.json({
-    registrations,
-    stats: {
-      totalSubmissions: registrations.length,
-      totalDevotees,
-      byStatus,
-    },
-  });
 }
 
 export async function POST(req: NextRequest) {
@@ -117,7 +118,6 @@ export async function POST(req: NextRequest) {
       notes: body.notes,
     });
 
-    // Optional Google Sheets / external webhook mirror if configured.
     const webhookUrl = process.env.YATRA_WEBHOOK_URL?.trim();
     if (webhookUrl) {
       fetch(webhookUrl, {
@@ -132,6 +132,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: true,
+        storageMode: getStorageMode(),
         registration: {
           id: record.id,
           fullName: record.fullName,
@@ -151,7 +152,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  if (!isAdminRequestAuthorized(req)) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
@@ -189,7 +190,8 @@ export async function PATCH(req: NextRequest) {
     }
 
     return NextResponse.json({ success: true, registration: updated });
-  } catch {
+  } catch (error) {
+    console.error("Update registration error:", error);
     return NextResponse.json(
       { error: "Invalid request payload." },
       { status: 400 }
@@ -198,7 +200,7 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  if (!isAdminRequestAuthorized(req)) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
@@ -210,13 +212,21 @@ export async function DELETE(req: NextRequest) {
     );
   }
 
-  const removed = await deleteRegistration(id);
-  if (!removed) {
+  try {
+    const removed = await deleteRegistration(id);
+    if (!removed) {
+      return NextResponse.json(
+        { error: "Registration not found." },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Delete registration error:", error);
     return NextResponse.json(
-      { error: "Registration not found." },
-      { status: 404 }
+      { error: "Unable to delete registration." },
+      { status: 500 }
     );
   }
-
-  return NextResponse.json({ success: true });
 }

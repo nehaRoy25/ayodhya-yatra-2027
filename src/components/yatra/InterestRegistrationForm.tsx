@@ -1,14 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  CheckCircle2,
-  Loader2,
-  Mail,
-  MessageCircle,
-  Phone,
-  Send,
-} from "lucide-react";
+import { CheckCircle2, Loader2, RotateCcw } from "lucide-react";
 
 interface FormState {
   fullName: string;
@@ -34,8 +27,40 @@ const INITIAL_FORM: FormState = {
   notes: "",
 };
 
+const STAY_OPTIONS = [
+  "Flexible / Undecided",
+  "Simple / Ashram Sharing",
+  "Standard Twin-Sharing Hotel",
+  "Family / Private Room",
+  "Attending Locally (Own Stay)",
+];
+
+const SOURCE_OPTIONS = [
+  {
+    value: "ISKCON News Article",
+    label: "ISKCON News (Ahobilam Yatra 2026 Article)",
+  },
+  {
+    value: "Ahobilam 2026 Pilgrim",
+    label: "Joined Ahobilam Yatra 2026",
+  },
+  {
+    value: "Mayapur Institute Website",
+    label: "Mayapur Institute Website / Class",
+  },
+  {
+    value: "WhatsApp / Devotee Friend",
+    label: "WhatsApp / Devotee Friend",
+  },
+  {
+    value: "Other",
+    label: "Other",
+  },
+];
+
 export default function InterestRegistrationForm() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [customGroupMode, setCustomGroupMode] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [submittedRecord, setSubmittedRecord] = useState<{
@@ -43,6 +68,12 @@ export default function InterestRegistrationForm() {
     fullName: string;
     devoteeCount: number;
   } | null>(null);
+
+  const handleReset = () => {
+    setForm(INITIAL_FORM);
+    setCustomGroupMode(false);
+    setError("");
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,10 +89,10 @@ export default function InterestRegistrationForm() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Something went wrong. Please check your entries.");
+        setError(data.error || "Please check the required questions below.");
       } else {
         setSubmittedRecord(data.registration);
-        setForm(INITIAL_FORM);
+        handleReset();
       }
     } catch {
       setError("Network error while submitting. Please try again.");
@@ -71,379 +102,352 @@ export default function InterestRegistrationForm() {
   };
 
   return (
-    <section id="register-interest" className="py-16 lg:py-24 bg-[#FAF6EE]">
-      <div className="max-w-6xl mx-auto px-4 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Personal Note from Organizers */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7B1113]">
-              Free Interest Registration
-            </div>
+    <section id="register-interest" className="py-16 lg:py-24 bg-[#F3EDE2]">
+      <div className="max-w-2xl mx-auto px-4">
+        {/* Google Form-style Header Card */}
+        <div className="bg-white rounded-xl border border-stone-300 shadow-sm overflow-hidden mb-4">
+          <div className="h-2.5 bg-[#7B1113]" />
+          <div className="p-6 sm:p-8 space-y-3">
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2E1310] leading-tight">
-              Let Us Know You&rsquo;d Like to Join Ayodhya 2027
+              Ayodhya Yatra 2027 — Interest Registration
             </h2>
-            <p className="text-stone-700 text-sm sm:text-base leading-relaxed">
-              This form is <strong>100% free</strong> and simply helps us
-              understand how many devotees and families are interested in
-              travelling to Sri Ayodhya Dham during{" "}
-              <strong>Damodara Month 2027</strong>.
+            <p className="text-sm text-stone-700 leading-relaxed">
+              Planned for <strong>Damodara Month (Kartik) 2027</strong>. This
+              registration is <strong>100% free</strong> and helps Mayapur
+              Institute understand how many devotees are interested before
+              dates, itinerary, and stay arrangements are finalized.
             </p>
-
-            <div className="space-y-4 pt-2 border-t border-stone-300/70">
-              <h3 className="font-serif text-lg font-bold text-[#2E1310]">
-                What happens after you submit?
-              </h3>
-              <ol className="space-y-3 text-sm text-stone-700">
-                <li className="flex gap-3">
-                  <span className="font-serif font-bold text-[#7B1113]">1.</span>
-                  <span>
-                    Your details are saved with our Mayapur Institute yatra
-                    coordinators (no payment or deposit is taken now).
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="font-serif font-bold text-[#7B1113]">2.</span>
-                  <span>
-                    We use the estimated group count to arrange dharmashalas,
-                    prasadam, and local travel cleanly.
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="font-serif font-bold text-[#7B1113]">3.</span>
-                  <span>
-                    Once dates and the full itinerary are finalized, we message
-                    you personally on WhatsApp and email.
-                  </span>
-                </li>
-              </ol>
-            </div>
-
-            <div className="pt-4 border-t border-stone-300/70 space-y-2 text-xs sm:text-sm text-stone-600">
-              <div className="font-semibold text-stone-800">
-                Questions before submitting?
-              </div>
-              <div className="flex flex-wrap gap-x-5 gap-y-1.5">
-                <a
-                  href="tel:+919474665658"
-                  className="inline-flex items-center gap-1.5 hover:text-[#7B1113]"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#7B1113]" />
-                  <span>+91 94746 65658</span>
-                </a>
-                <a
-                  href="mailto:info@mayapurinstitute.org"
-                  className="inline-flex items-center gap-1.5 hover:text-[#7B1113]"
-                >
-                  <Mail className="w-3.5 h-3.5 text-[#7B1113]" />
-                  <span>info@mayapurinstitute.org</span>
-                </a>
-              </div>
+            <div className="pt-3 border-t border-stone-200 flex items-center justify-between text-xs">
+              <span className="text-red-700 font-medium">
+                * Indicates required question
+              </span>
+              <span className="text-stone-500">Saved securely via Supabase</span>
             </div>
           </div>
+        </div>
 
-          {/* Right Form Paper */}
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-stone-300/80 shadow-md p-6 sm:p-9">
-            {submittedRecord ? (
-              <div className="text-center py-8 space-y-5">
-                <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-8 h-8" />
-                </div>
-                <div className="space-y-2">
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#2E1310]">
-                    Hare Krishna, {submittedRecord.fullName}
-                  </h3>
-                  <p className="text-stone-600 max-w-md mx-auto text-sm sm:text-base leading-relaxed">
-                    Thank you for sharing your interest for{" "}
-                    <strong>
-                      {submittedRecord.devoteeCount}{" "}
-                      {submittedRecord.devoteeCount === 1
-                        ? "devotee"
-                        : "devotees"}
-                    </strong>{" "}
-                    in our upcoming{" "}
-                    <strong>Ayodhya Yatra (Damodara Month 2027)</strong>.
-                  </p>
-                </div>
-
-                <div className="inline-block bg-[#FAF6EE] border border-stone-300 rounded-xl px-5 py-3 text-sm">
-                  <span className="text-stone-500">Reference ID: </span>
-                  <strong className="text-[#7B1113] font-mono">
+        {submittedRecord ? (
+          <div className="bg-white rounded-xl border border-stone-300 shadow-sm p-6 sm:p-8 space-y-5">
+            <div className="flex items-start gap-3.5">
+              <CheckCircle2 className="w-7 h-7 text-emerald-700 shrink-0 mt-0.5" />
+              <div className="space-y-2">
+                <h3 className="font-serif text-2xl font-bold text-[#2E1310]">
+                  Your response has been recorded.
+                </h3>
+                <p className="text-sm text-stone-700 leading-relaxed">
+                  Hare Krishna, <strong>{submittedRecord.fullName}</strong>! We
+                  have noted your free interest for{" "}
+                  <strong>
+                    {submittedRecord.devoteeCount}{" "}
+                    {submittedRecord.devoteeCount === 1
+                      ? "devotee"
+                      : "devotees"}
+                  </strong>{" "}
+                  for Ayodhya Yatra (Damodara Month 2027).
+                </p>
+                <div className="inline-block bg-[#FAF6EE] border border-stone-300 rounded-lg px-3.5 py-2 text-xs">
+                  Reference ID:{" "}
+                  <strong className="font-mono text-[#7B1113]">
                     {submittedRecord.id}
                   </strong>
                 </div>
-
-                <p className="text-xs text-stone-500 max-w-md mx-auto">
-                  Our coordinators will reach out on WhatsApp and email as soon
-                  as dates and arrangements are finalized.
-                </p>
-
-                <div className="pt-2 flex flex-wrap justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setSubmittedRecord(null)}
-                    className="px-5 py-2.5 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-50 text-sm font-medium transition"
-                  >
-                    Register Another Family Member
-                  </button>
-                  <a
-                    href="#ahobilam-memories"
-                    className="px-5 py-2.5 rounded-full bg-[#6D1416] text-white hover:bg-[#520D0F] text-sm font-medium transition"
-                  >
-                    Back to Ahobilam Photos
-                  </a>
-                </div>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                {error && (
-                  <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-sm">
-                    {error}
-                  </div>
-                )}
+            </div>
 
-                <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
-                  <div>
-                    <label
-                      htmlFor="fullName"
-                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
-                    >
-                      Full Name *
-                    </label>
+            <div className="pt-2 flex flex-wrap gap-4 text-sm">
+              <button
+                type="button"
+                onClick={() => setSubmittedRecord(null)}
+                className="text-[#7B1113] hover:underline font-medium"
+              >
+                Submit another response
+              </button>
+              <a
+                href="#ahobilam-memories"
+                className="text-stone-600 hover:underline"
+              >
+                Return to Ahobilam 2026 photos
+              </a>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {error && (
+              <div className="bg-red-50 border border-red-300 text-red-800 px-5 py-3.5 rounded-xl text-sm">
+                {error}
+              </div>
+            )}
+
+            {/* Q1: Full Name */}
+            <div className="bg-white rounded-xl border border-stone-300 focus-within:border-l-4 focus-within:border-l-[#7B1113] shadow-sm p-6 transition-all">
+              <label
+                htmlFor="fullName"
+                className="block text-sm sm:text-base font-medium text-stone-900 mb-4"
+              >
+                Full Name (or Initiated Name){" "}
+                <span className="text-red-700">*</span>
+              </label>
+              <input
+                id="fullName"
+                type="text"
+                required
+                value={form.fullName}
+                onChange={(e) =>
+                  setForm({ ...form, fullName: e.target.value })
+                }
+                placeholder="Your answer"
+                className="w-full sm:w-4/5 border-b border-stone-300 focus:border-b-2 focus:border-[#7B1113] py-2 text-sm text-stone-900 placeholder:text-stone-400 outline-none bg-transparent transition"
+              />
+            </div>
+
+            {/* Q2: WhatsApp Number */}
+            <div className="bg-white rounded-xl border border-stone-300 focus-within:border-l-4 focus-within:border-l-[#7B1113] shadow-sm p-6 transition-all">
+              <label
+                htmlFor="whatsapp"
+                className="block text-sm sm:text-base font-medium text-stone-900 mb-1"
+              >
+                WhatsApp Number (with Country Code){" "}
+                <span className="text-red-700">*</span>
+              </label>
+              <p className="text-xs text-stone-500 mb-4">
+                Example: +91 98765 43210 or +44 7700 900077
+              </p>
+              <input
+                id="whatsapp"
+                type="tel"
+                required
+                value={form.whatsapp}
+                onChange={(e) =>
+                  setForm({ ...form, whatsapp: e.target.value })
+                }
+                placeholder="Your answer"
+                className="w-full sm:w-4/5 border-b border-stone-300 focus:border-b-2 focus:border-[#7B1113] py-2 text-sm text-stone-900 placeholder:text-stone-400 outline-none bg-transparent transition"
+              />
+            </div>
+
+            {/* Q3: Email Address */}
+            <div className="bg-white rounded-xl border border-stone-300 focus-within:border-l-4 focus-within:border-l-[#7B1113] shadow-sm p-6 transition-all">
+              <label
+                htmlFor="email"
+                className="block text-sm sm:text-base font-medium text-stone-900 mb-4"
+              >
+                Email Address <span className="text-red-700">*</span>
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                placeholder="Your answer"
+                className="w-full sm:w-4/5 border-b border-stone-300 focus:border-b-2 focus:border-[#7B1113] py-2 text-sm text-stone-900 placeholder:text-stone-400 outline-none bg-transparent transition"
+              />
+            </div>
+
+            {/* Q4: City & Country */}
+            <div className="bg-white rounded-xl border border-stone-300 focus-within:border-l-4 focus-within:border-l-[#7B1113] shadow-sm p-6 transition-all">
+              <label
+                htmlFor="cityCountry"
+                className="block text-sm sm:text-base font-medium text-stone-900 mb-1"
+              >
+                City &amp; Country <span className="text-red-700">*</span>
+              </label>
+              <p className="text-xs text-stone-500 mb-4">
+                Helps us understand where devotees will be travelling from
+              </p>
+              <input
+                id="cityCountry"
+                type="text"
+                required
+                value={form.cityCountry}
+                onChange={(e) =>
+                  setForm({ ...form, cityCountry: e.target.value })
+                }
+                placeholder="Your answer"
+                className="w-full sm:w-4/5 border-b border-stone-300 focus:border-b-2 focus:border-[#7B1113] py-2 text-sm text-stone-900 placeholder:text-stone-400 outline-none bg-transparent transition"
+              />
+            </div>
+
+            {/* Q5: ISKCON Center */}
+            <div className="bg-white rounded-xl border border-stone-300 focus-within:border-l-4 focus-within:border-l-[#7B1113] shadow-sm p-6 transition-all">
+              <label
+                htmlFor="iskconCenter"
+                className="block text-sm sm:text-base font-medium text-stone-900 mb-4"
+              >
+                ISKCON Temple / Sangha Association
+              </label>
+              <input
+                id="iskconCenter"
+                type="text"
+                value={form.iskconCenter}
+                onChange={(e) =>
+                  setForm({ ...form, iskconCenter: e.target.value })
+                }
+                placeholder="Your answer (optional)"
+                className="w-full sm:w-4/5 border-b border-stone-300 focus:border-b-2 focus:border-[#7B1113] py-2 text-sm text-stone-900 placeholder:text-stone-400 outline-none bg-transparent transition"
+              />
+            </div>
+
+            {/* Q6: Number of Devotees */}
+            <div className="bg-white rounded-xl border border-stone-300 focus-within:border-l-4 focus-within:border-l-[#7B1113] shadow-sm p-6 transition-all">
+              <div className="text-sm sm:text-base font-medium text-stone-900 mb-4">
+                Approximate Number of Devotees Joining{" "}
+                <span className="text-red-700">*</span>
+              </div>
+              <div className="space-y-2.5">
+                {[1, 2, 3, 4].map((count) => (
+                  <label
+                    key={count}
+                    className="flex items-center gap-3 text-sm text-stone-800 cursor-pointer"
+                  >
                     <input
-                      id="fullName"
-                      type="text"
-                      required
-                      value={form.fullName}
-                      onChange={(e) =>
-                        setForm({ ...form, fullName: e.target.value })
-                      }
-                      placeholder="Radhika Devi Dasi / Arjun Sharma"
-                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
+                      type="radio"
+                      name="devoteeCountChoice"
+                      checked={!customGroupMode && form.devoteeCount === count}
+                      onChange={() => {
+                        setCustomGroupMode(false);
+                        setForm({ ...form, devoteeCount: count });
+                      }}
+                      className="w-4 h-4 accent-[#7B1113]"
                     />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="whatsapp"
-                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
-                    >
-                      WhatsApp Number *
-                    </label>
-                    <div className="relative">
-                      <MessageCircle className="w-4 h-4 text-emerald-700 absolute left-3 top-3" />
-                      <input
-                        id="whatsapp"
-                        type="tel"
-                        required
-                        value={form.whatsapp}
-                        onChange={(e) =>
-                          setForm({ ...form, whatsapp: e.target.value })
-                        }
-                        placeholder="+91 98765 43210"
-                        className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] pl-9 pr-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
-                    >
-                      Email Address *
-                    </label>
-                    <input
-                      id="email"
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={(e) =>
-                        setForm({ ...form, email: e.target.value })
+                    <span>
+                      {count} {count === 1 ? "devotee" : "devotees"}
+                    </span>
+                  </label>
+                ))}
+                <label className="flex items-center gap-3 text-sm text-stone-800 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="devoteeCountChoice"
+                    checked={customGroupMode || form.devoteeCount >= 5}
+                    onChange={() => {
+                      setCustomGroupMode(true);
+                      if (form.devoteeCount < 5) {
+                        setForm({ ...form, devoteeCount: 5 });
                       }
-                      placeholder="you@example.com"
-                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="cityCountry"
-                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
-                    >
-                      City &amp; Country *
-                    </label>
+                    }}
+                    className="w-4 h-4 accent-[#7B1113]"
+                  />
+                  <span>5 or more devotees (specify):</span>
+                  {(customGroupMode || form.devoteeCount >= 5) && (
                     <input
-                      id="cityCountry"
-                      type="text"
-                      required
-                      value={form.cityCountry}
-                      onChange={(e) =>
-                        setForm({ ...form, cityCountry: e.target.value })
-                      }
-                      placeholder="Kolkata, India / London, UK"
-                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="iskconCenter"
-                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
-                    >
-                      Temple / Sangha{" "}
-                      <span className="text-stone-400 font-normal lowercase">
-                        (optional)
-                      </span>
-                    </label>
-                    <input
-                      id="iskconCenter"
-                      type="text"
-                      value={form.iskconCenter}
-                      onChange={(e) =>
-                        setForm({ ...form, iskconCenter: e.target.value })
-                      }
-                      placeholder="ISKCON Mayapur / Chowpatty"
-                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="devoteeCount"
-                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
-                    >
-                      People Joining (Approx.) *
-                    </label>
-                    <input
-                      id="devoteeCount"
                       type="number"
-                      min={1}
-                      max={25}
-                      required
+                      min={5}
+                      max={50}
                       value={form.devoteeCount}
                       onChange={(e) =>
                         setForm({
                           ...form,
-                          devoteeCount: Number(e.target.value) || 1,
+                          devoteeCount: Math.max(5, Number(e.target.value) || 5),
                         })
                       }
-                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
+                      className="w-20 border-b border-stone-400 focus:border-[#7B1113] py-0.5 text-sm text-center outline-none"
                     />
-                  </div>
+                  )}
+                </label>
+              </div>
+            </div>
 
-                  <div>
-                    <label
-                      htmlFor="preferredTier"
-                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
-                    >
-                      Stay Preference
-                    </label>
-                    <select
-                      id="preferredTier"
-                      value={form.preferredTier}
-                      onChange={(e) =>
-                        setForm({ ...form, preferredTier: e.target.value })
-                      }
-                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
-                    >
-                      <option value="Flexible / Undecided">
-                        Flexible / Undecided
-                      </option>
-                      <option value="Simple / Ashram Sharing">
-                        Simple / Ashram Sharing
-                      </option>
-                      <option value="Standard Twin-Sharing Hotel">
-                        Standard Twin-Sharing Hotel
-                      </option>
-                      <option value="Family / Private Room">
-                        Family / Private Room
-                      </option>
-                      <option value="Attending Locally (Own Stay)">
-                        Attending Locally (Own Stay)
-                      </option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="heardFrom"
-                      className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
-                    >
-                      How You Found Us
-                    </label>
-                    <select
-                      id="heardFrom"
-                      value={form.heardFrom}
-                      onChange={(e) =>
-                        setForm({ ...form, heardFrom: e.target.value })
-                      }
-                      className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
-                    >
-                      <option value="ISKCON News Article">
-                        ISKCON News (Ahobilam Yatra Article)
-                      </option>
-                      <option value="Ahobilam 2026 Pilgrim">
-                        Joined Ahobilam Yatra 2026
-                      </option>
-                      <option value="Mayapur Institute Website">
-                        Mayapur Institute Website / Class
-                      </option>
-                      <option value="WhatsApp / Devotee Friend">
-                        WhatsApp / Devotee Friend
-                      </option>
-                      <option value="Other">Other</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
+            {/* Q7: Accommodation Preference */}
+            <div className="bg-white rounded-xl border border-stone-300 focus-within:border-l-4 focus-within:border-l-[#7B1113] shadow-sm p-6 transition-all">
+              <div className="text-sm sm:text-base font-medium text-stone-900 mb-4">
+                Tentative Accommodation Preference
+              </div>
+              <div className="space-y-2.5">
+                {STAY_OPTIONS.map((option) => (
                   <label
-                    htmlFor="notes"
-                    className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5"
+                    key={option}
+                    className="flex items-center gap-3 text-sm text-stone-800 cursor-pointer"
                   >
-                    Notes or Questions{" "}
-                    <span className="text-stone-400 font-normal lowercase">
-                      (optional)
-                    </span>
+                    <input
+                      type="radio"
+                      name="preferredTier"
+                      value={option}
+                      checked={form.preferredTier === option}
+                      onChange={() =>
+                        setForm({ ...form, preferredTier: option })
+                      }
+                      className="w-4 h-4 accent-[#7B1113]"
+                    />
+                    <span>{option}</span>
                   </label>
-                  <textarea
-                    id="notes"
-                    rows={3}
-                    value={form.notes}
-                    onChange={(e) =>
-                      setForm({ ...form, notes: e.target.value })
-                    }
-                    placeholder="Traveling with elders or children, language preferences, or questions..."
-                    className="w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-stone-900 focus:border-[#7B1113] focus:ring-2 focus:ring-amber-200/70 outline-none transition"
-                  />
-                </div>
+                ))}
+              </div>
+            </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <span className="text-xs text-stone-500">
-                    Free &amp; non-binding · Used only for Ayodhya 2027 updates
-                  </span>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="inline-flex items-center justify-center gap-2 bg-[#6D1416] hover:bg-[#520D0F] disabled:opacity-60 text-white font-semibold px-7 py-3 rounded-full shadow-sm transition text-sm shrink-0"
+            {/* Q8: Referral Source */}
+            <div className="bg-white rounded-xl border border-stone-300 focus-within:border-l-4 focus-within:border-l-[#7B1113] shadow-sm p-6 transition-all">
+              <div className="text-sm sm:text-base font-medium text-stone-900 mb-4">
+                How did you hear about this yatra?
+              </div>
+              <div className="space-y-2.5">
+                {SOURCE_OPTIONS.map((option) => (
+                  <label
+                    key={option.value}
+                    className="flex items-center gap-3 text-sm text-stone-800 cursor-pointer"
                   >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Submitting...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4" />
-                        <span>Submit Free Interest</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
+                    <input
+                      type="radio"
+                      name="heardFrom"
+                      value={option.value}
+                      checked={form.heardFrom === option.value}
+                      onChange={() =>
+                        setForm({ ...form, heardFrom: option.value })
+                      }
+                      className="w-4 h-4 accent-[#7B1113]"
+                    />
+                    <span>{option.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Q9: Paragraph Notes */}
+            <div className="bg-white rounded-xl border border-stone-300 focus-within:border-l-4 focus-within:border-l-[#7B1113] shadow-sm p-6 transition-all">
+              <label
+                htmlFor="notes"
+                className="block text-sm sm:text-base font-medium text-stone-900 mb-4"
+              >
+                Additional details, family/elderly needs, or questions
+              </label>
+              <textarea
+                id="notes"
+                rows={2}
+                value={form.notes}
+                onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                placeholder="Your answer (optional)"
+                className="w-full border-b border-stone-300 focus:border-b-2 focus:border-[#7B1113] py-2 text-sm text-stone-900 placeholder:text-stone-400 outline-none bg-transparent transition resize-y"
+              />
+            </div>
+
+            {/* Google Form Bottom Bar */}
+            <div className="pt-2 flex items-center justify-between">
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex items-center justify-center gap-2 bg-[#7B1113] hover:bg-[#5E0B0D] disabled:opacity-60 text-white font-semibold px-7 py-2.5 rounded-md shadow-sm transition text-sm"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Submitting...</span>
+                  </>
+                ) : (
+                  <span>Submit</span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#7B1113] hover:bg-stone-200/70 px-3 py-2 rounded-md transition"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Clear form</span>
+              </button>
+            </div>
+          </form>
+        )}
       </div>
     </section>
   );
