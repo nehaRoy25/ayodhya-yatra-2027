@@ -8,11 +8,10 @@ export default function YatraNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { href: "#ahobilam-memories", label: "Ahobilam 2026" },
-    { href: "#ahobilam-gallery", label: "39 Photos" },
+    { href: "#ahobilam-memories", label: "Ahobilam Photos" },
     { href: "#yatra-videos", label: "Films & Reflections" },
     { href: "#ayodhya-2027", label: "Ayodhya 2027" },
-    { href: "#register-interest", label: "Registration Form" },
+    { href: "#register-interest", label: "Free Registration" },
   ];
 
   return (
@@ -21,27 +20,20 @@ export default function YatraNavbar() {
       <div className="bg-[#6D1416] text-amber-100/90 text-[11px] sm:text-xs py-1.5 px-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
           <span className="truncate">
-            Featured Recent Yatra:{" "}
+            Companion Page to the{" "}
             <strong className="font-semibold text-amber-200">
-              Ahobilam Yatra 2026 (ISKCON News Companion)
-            </strong>
+              ISKCON News Ahobilam Yatra 2026
+            </strong>{" "}
+            Feature
           </span>
-          <div className="flex items-center gap-4 shrink-0">
-            <Link
-              href="/ayodhya-yatra-2027/admin/login"
-              className="text-amber-200/85 hover:text-white transition hidden sm:inline"
-            >
-              Admin Login
-            </Link>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 text-amber-200 hover:text-white transition"
-            >
-              <ArrowLeft className="w-3 h-3" />
-              <span className="hidden sm:inline">Mayapur Institute</span>
-              <span className="sm:hidden">Home</span>
-            </Link>
-          </div>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 text-amber-200 hover:text-white transition shrink-0"
+          >
+            <ArrowLeft className="w-3 h-3" />
+            <span className="hidden sm:inline">Mayapur Institute</span>
+            <span className="sm:hidden">Home</span>
+          </Link>
         </div>
       </div>
 
@@ -49,7 +41,7 @@ export default function YatraNavbar() {
       <div className="max-w-6xl mx-auto px-4 lg:px-8 min-h-16 py-2.5 flex items-center justify-between gap-4">
         <Link
           href="/ayodhya-yatra-2027"
-          className="flex items-center gap-3 group min-w-0 lg:shrink-0"
+          className="flex items-center gap-3 group min-w-0"
         >
           <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-amber-700/40 bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
             <img
@@ -66,34 +58,34 @@ export default function YatraNavbar() {
               Mayapur Institute Yatras
             </div>
             <div className="text-[11px] text-stone-600 tracking-wide truncate">
-              Ahobilam 2026 • Ayodhya 2027
+              Ahobilam 2026 • Ayodhya Dham 2027
             </div>
           </div>
         </Link>
 
         {/* Desktop Links */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-stone-700 shrink-0">
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-[#6D1416] transition whitespace-nowrap"
+              className="hover:text-[#6D1416] transition"
             >
               {link.label}
             </a>
           ))}
           <a
             href="#register-interest"
-            className="bg-[#6D1416] hover:bg-[#520D0F] text-amber-50 px-4 py-2 rounded-full text-sm font-medium transition shadow-sm whitespace-nowrap"
+            className="bg-[#6D1416] hover:bg-[#520D0F] text-amber-50 px-5 py-2 rounded-full text-sm font-medium transition shadow-sm"
           >
-            Join Ayodhya 2027
+            Join Interest List
           </a>
         </nav>
 
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-200/60"
+          className="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-200/60"
           aria-label="Toggle Menu"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -102,7 +94,7 @@ export default function YatraNavbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-stone-200 bg-[#FAF6EE] px-4 py-4 space-y-2.5 shadow-md">
+        <div className="md:hidden border-t border-stone-200 bg-[#FAF6EE] px-4 py-4 space-y-2.5 shadow-md">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -122,11 +114,11 @@ export default function YatraNavbar() {
               ← Mayapur Institute Home
             </Link>
             <Link
-              href="/ayodhya-yatra-2027/admin/login"
+              href="/ayodhya-yatra-2027/admin"
               className="text-[#6D1416] font-medium"
               onClick={() => setMobileOpen(false)}
             >
-              Admin Login
+              Coordinator Access
             </Link>
           </div>
         </div>
