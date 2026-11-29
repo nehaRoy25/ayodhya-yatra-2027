@@ -82,9 +82,10 @@ export default function YatraHero() {
             </div>
           </div>
 
-          {/* Right Tactile Printed-Photo Collage */}
+          {/* Right Tactile Printed-Photo Collage: Ahobilam 2026 -> Ayodhya 2027 */}
           <div className="lg:col-span-6">
             <div className="grid grid-cols-2 gap-4 sm:gap-5 items-start">
+              {/* Left Column: Ahobilam 2026 */}
               <div className="space-y-4 sm:space-y-5">
                 <figure className="bg-white p-2 sm:p-2.5 pb-4 rounded-sm shadow-md border border-stone-200/90 sm:-rotate-1 transition hover:rotate-0 duration-300">
                   <div className="aspect-[4/5] overflow-hidden bg-stone-200">
@@ -95,7 +96,7 @@ export default function YatraHero() {
                     />
                   </div>
                   <figcaption className="font-serif italic text-xs sm:text-sm text-stone-700 mt-2.5 px-1">
-                    Lower Ahobilam Gopuram at dawn
+                    Ahobilam 2026 · Lower Gopuram
                   </figcaption>
                 </figure>
 
@@ -108,35 +109,36 @@ export default function YatraHero() {
                     />
                   </div>
                   <figcaption className="font-serif italic text-xs sm:text-sm text-stone-700 mt-2.5 px-1">
-                    Kirtan pause on the Nallamala boulders
+                    Ahobilam 2026 · Forest kirtan
                   </figcaption>
                 </figure>
               </div>
 
+              {/* Right Column: Upcoming Ayodhya 2027 */}
               <div className="space-y-4 sm:space-y-5 pt-6 sm:pt-10">
-                <figure className="bg-white p-2 sm:p-2.5 pb-4 rounded-sm shadow-md border border-stone-200/90 sm:rotate-1 transition hover:rotate-0 duration-300">
-                  <div className="aspect-[4/3] overflow-hidden bg-stone-200">
+                <figure className="bg-white p-2 sm:p-2.5 pb-4 rounded-sm shadow-md border border-amber-300/80 sm:rotate-1 transition hover:rotate-0 duration-300">
+                  <div className="aspect-[4/3] overflow-hidden bg-stone-900">
                     <img
-                      src="/images/ahobilam-2026/ahobilam-11.jpg"
-                      alt="Evening Arati Darshan at Ahobilam"
+                      src="/images/ayodhya-2027/ayodhya-mandir-night.jpg"
+                      alt="Sri Ram Mandir illuminated at night in Ayodhya Dham"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <figcaption className="font-serif italic text-xs sm:text-sm text-stone-700 mt-2.5 px-1">
-                    Evening arati before the garlanded Deities
+                  <figcaption className="font-serif italic text-xs sm:text-sm text-[#6D1416] font-medium mt-2.5 px-1">
+                    Ayodhya 2027 · Ram Mandir in Damodara
                   </figcaption>
                 </figure>
 
-                <figure className="bg-white p-2 sm:p-2.5 pb-4 rounded-sm shadow-md border border-stone-200/90 sm:-rotate-1 transition hover:rotate-0 duration-300">
-                  <div className="aspect-[4/5] overflow-hidden bg-stone-200">
+                <figure className="bg-white p-2 sm:p-2.5 pb-4 rounded-sm shadow-md border border-amber-300/80 sm:-rotate-1 transition hover:rotate-0 duration-300">
+                  <div className="aspect-[4/4] overflow-hidden bg-stone-200">
                     <img
-                      src="/images/ahobilam-2026/ahobilam-25.jpg"
-                      alt="Smiling sannyasi on Ahobilam Yatra 2026"
+                      src="/images/ayodhya-2027/ayodhya-ram-lalla.jpg"
+                      alt="Sacred darshan of Sri Ram Lalla in Ayodhya Dham"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
-                  <figcaption className="font-serif italic text-xs sm:text-sm text-stone-700 mt-2.5 px-1">
-                    Joyful sanga between the shrines
+                  <figcaption className="font-serif italic text-xs sm:text-sm text-[#6D1416] font-medium mt-2.5 px-1">
+                    Ayodhya 2027 · Sri Ram Lalla Darshan
                   </figcaption>
                 </figure>
               </div>
