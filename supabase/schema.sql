@@ -35,6 +35,11 @@ create trigger trg_yatra_registrations_updated_at
 before update on public.yatra_registrations
 for each row execute function public.set_yatra_updated_at();
 
+-- Grant table privileges for Supabase API roles
+grant usage on schema public to anon, authenticated, service_role;
+grant all on table public.yatra_registrations to service_role;
+grant insert on table public.yatra_registrations to anon, authenticated;
+
 -- Enable Row Level Security (server API uses Service Role key; anon key can insert if needed)
 alter table public.yatra_registrations enable row level security;
 
