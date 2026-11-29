@@ -26,14 +26,22 @@ export default function YatraNavbar() {
             </strong>{" "}
             Feature
           </span>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1 text-amber-200 hover:text-white transition shrink-0"
-          >
-            <ArrowLeft className="w-3 h-3" />
-            <span className="hidden sm:inline">Mayapur Institute</span>
-            <span className="sm:hidden">Home</span>
-          </Link>
+          <div className="flex items-center gap-4 shrink-0">
+            <Link
+              href="/ayodhya-yatra-2027/admin/login"
+              className="text-amber-200/90 hover:text-white transition"
+            >
+              Admin Panel
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 text-amber-200 hover:text-white transition"
+            >
+              <ArrowLeft className="w-3 h-3" />
+              <span className="hidden sm:inline">Mayapur Institute</span>
+              <span className="sm:hidden">Home</span>
+            </Link>
+          </div>
         </div>
       </div>
 

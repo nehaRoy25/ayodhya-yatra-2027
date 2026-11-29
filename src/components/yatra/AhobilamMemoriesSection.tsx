@@ -189,11 +189,7 @@ export default function AhobilamMemoriesSection() {
               onClick={() => setShowAll((prev) => !prev)}
               className="inline-flex items-center gap-2 bg-white hover:bg-stone-100 text-[#2E1310] font-semibold px-7 py-3 rounded-full border border-stone-300 hover:border-stone-500 shadow-sm transition text-sm"
             >
-              <span>
-                {showAll
-                  ? "Show First 15 Photographs"
-                  : `View All ${AHOBILAM_PHOTOS.length} Ahobilam Photographs`}
-              </span>
+              <span>{showAll ? "Show less" : "Show more"}</span>
             </button>
           </div>
         )}
