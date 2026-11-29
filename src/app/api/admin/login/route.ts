@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
 
     const expected = getAdminCredentials();
 
-    if (email !== expected.email || password !== expected.password) {
+    if (!expected.emails.includes(email) || password !== expected.password) {
       return NextResponse.json(
         { error: "Invalid admin email or password." },
         { status: 401 }

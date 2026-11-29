@@ -4,18 +4,20 @@ import { NextRequest } from "next/server";
 export const ADMIN_COOKIE_NAME = "yatra_admin_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
-export function getAdminCredentials(): { email: string; password: string } {
-  const email = (
+export function getAdminCredentials(): { emails: string[]; email: string; password: string } {
+  const rawEmails = (
     process.env.YATRA_ADMIN_EMAIL || "admin@mayapurinstitute.org"
   )
-    .trim()
-    .toLowerCase();
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  const emails = rawEmails.length > 0 ? rawEmails : ["admin@mayapurinstitute.org"];
   const password = (
     process.env.YATRA_ADMIN_PASSWORD ||
     process.env.YATRA_ADMIN_PASSCODE ||
     "mayapur2027"
   ).trim();
-  return { email, password };
+  return { emails, email: emails[0], password };
 }
 
 function getSessionSecret(): string {
