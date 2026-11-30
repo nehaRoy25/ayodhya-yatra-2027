@@ -34,12 +34,12 @@ export default function YatraNavbar() {
               Admin Panel
             </Link>
             <Link
-              href="/"
+              href="/institute"
               className="inline-flex items-center gap-1 text-amber-200 hover:text-white transition"
             >
               <ArrowLeft className="w-3 h-3" />
               <span className="hidden sm:inline">Mayapur Institute</span>
-              <span className="sm:hidden">Home</span>
+              <span className="sm:hidden">Institute</span>
             </Link>
           </div>
         </div>
@@ -115,7 +115,7 @@ export default function YatraNavbar() {
           ))}
           <div className="pt-2 border-t border-stone-200 flex items-center justify-between text-xs">
             <Link
-              href="/"
+              href="/institute"
               className="text-stone-600 hover:text-[#6D1416]"
               onClick={() => setMobileOpen(false)}
             >
